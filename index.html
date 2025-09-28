@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Mia 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 10px #ff69b4;
+      margin-top: 40px;
+    }
+
+    #ageForm {
+      margin-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ff69b4;
+      border-radius: 8px;
+      outline: none;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #ff69b4;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff85c2;
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 15px #ff1493;
+      display: none;
+    }
+
+    #paragraph {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #fff;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 2.5rem;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Welcome to Mia's Birthday Surprise 🎉</h1>
+
+  <div id="ageForm">
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="celebrate()">Submit</button>
+  </div>
+
+  <div id="message"></div>
+  <div id="paragraph">
+    <!-- ✨ Your custom birthday message here ✨ -->
+    Hey Mia, I wish you the best 12th birthday!! You're a really great and sweet person. I'm really sorry if I'm sometimes rough or mean. I really don't mean any of it in a bad way. I really just mean it out of pure love. You mean the world to me and trust me I am so grateful to have a sister like you. You're an awesome person and you should stay that way. Please ignore all of those stupid people, that did you wrong. You deserve so much better! You're have such a pure soul and you just deserve the best of the best! I love you a lot and I wish you the best!! 💖
+  </div>
+
+  <!-- Background music (replace with her song as mp3 in the same folder) -->
+  <audio id="bgMusic" loop>
+    <source src="mia fav song.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.innerHTML = "🎈";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 8000);
+    }
+
+    function celebrate() {
+      const age = document.getElementById("ageInput").value;
+      if (!age) return;
+
+      // Hide form
+      document.getElementById("ageForm").style.display = "none";
+
+      // Show message
+      const message = document.getElementById("message");
+      message.style.display = "block";
+      message.innerText = `🎉 HAPPY ${age}th BIRTHDAY MIA 🎉`;
+
+      // Show paragraph
+      document.getElementById("paragraph").style.display = "block";
+
+      // Start balloons
+      setInterval(createBalloon, 300);
+
+      // Play music after first click
+      const music = document.getElementById("bgMusic");
+      music.play();
+    }
+  </script>
+</body>
+</html>
